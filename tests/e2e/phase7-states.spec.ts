@@ -44,7 +44,7 @@ test.describe('Phase 7: loading, error, empty, and state coverage', () => {
     await expect(page.getByText('Loading portfolios...')).toBeVisible({
       timeout: 5000,
     })
-    await expect(page.getByRole('heading', { name: 'Portfolios' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Portfolios', exact: true })).toBeVisible()
   })
 
   test('portfolio list shows error state for a 500 and recovers on Retry', async ({
@@ -77,7 +77,7 @@ test.describe('Phase 7: loading, error, empty, and state coverage', () => {
 
     await page.getByRole('button', { name: 'Retry' }).click()
     await expect(errorState).toBeHidden({ timeout: 20000 })
-    await expect(page.getByRole('heading', { name: 'Portfolios' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Portfolios', exact: true })).toBeVisible()
   })
 
   test('portfolio list shows empty state for an empty response', async ({
@@ -258,7 +258,7 @@ test.describe('Phase 7: loading, error, empty, and state coverage', () => {
     }
 
     await page.goto('/portfolios')
-    await expect(page.getByRole('heading', { name: 'Portfolios' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Portfolios', exact: true })).toBeVisible()
 
     await page.setViewportSize({ width: 1440, height: 900 })
     await expect.poll(async () => portfolioGridColumns(page)).toBe(3)
@@ -324,7 +324,7 @@ test.describe('Phase 7: loading, error, empty, and state coverage', () => {
 
     await page.goto('/portfolios')
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-    await expect(page.getByRole('heading', { name: 'Portfolios' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Portfolios', exact: true })).toBeVisible()
 
     const toggle = page.getByRole('button', {
       name: 'Switch to light theme',
@@ -382,7 +382,7 @@ test.describe('Phase 7: loading, error, empty, and state coverage', () => {
     await page.keyboard.press('Home')
     await expect(overviewTab).toBeFocused()
     await page.keyboard.press('End')
-    await expect(page.getByRole('tab', { name: 'Team' })).toBeFocused()
+    await expect(page.getByRole('tab', { name: 'Milestones' })).toBeFocused()
   })
 
   test('portfolio form validates empty name and missing portfolio selector', async ({
