@@ -19,6 +19,9 @@ import { ProjectOverviewTab } from './components/ProjectOverviewTab'
 import { ProjectStatusBadge } from './components/ProjectStatusBadge'
 import { ProjectTabs } from './components/ProjectTabs'
 import { ProjectTeamTab } from './components/ProjectTeamTab'
+import { TaskCreateFormModal } from './components/TaskCreateFormModal'
+import { MilestoneListTab } from './components/MilestoneListTab'
+import { TaskListTab } from './components/TaskListTab'
 
 export interface ProjectDetailPageProps {
   /** Route param supplied by the Next.js wrapper. */
@@ -117,6 +120,7 @@ function ProjectDetailContent({
 
   const [isEditOpen, setIsEditOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
+  const [isTaskCreateOpen, setIsTaskCreateOpen] = useState(false)
 
   const { data: project, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['project', projectId],
@@ -347,6 +351,23 @@ function ProjectDetailContent({
             onSelfRemoved={() => navigate('/projects')}
           />
         }
+        tasks={
+          <>
+            {canManage && (
+              <div className="flex justify-end">
+                <Button onClick={() => setIsTaskCreateOpen(true)}>New task</Button>
+              </div>
+            )}
+            <TaskListTab project={project} canManage={canManage} />
+          </>
+        }
+        milestones={<MilestoneListTab project={project} canManage={canManage} />}
+      />
+
+      <TaskCreateFormModal
+        isOpen={isTaskCreateOpen}
+        projectId={project.id}
+        onClose={() => setIsTaskCreateOpen(false)}
       />
 
       <ProjectFormModal

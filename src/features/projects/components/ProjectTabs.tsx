@@ -1,19 +1,25 @@
 import React, { useRef, useState } from 'react'
 
-type TabId = 'overview' | 'team'
+type TabId = 'overview' | 'team' | 'tasks' | 'milestones'
 
 export interface ProjectTabsProps {
   /** Overview tab panel content. */
   overview: React.ReactNode
   /** Team tab panel content. */
   team: React.ReactNode
+  /** Tasks tab panel content. */
+  tasks: React.ReactNode
+  /** Milestones tab panel content. */
+  milestones: React.ReactNode
 }
 
-const TAB_ORDER: TabId[] = ['overview', 'team']
+const TAB_ORDER: TabId[] = ['overview', 'team', 'tasks', 'milestones']
 
 const TAB_LABELS: Record<TabId, string> = {
   overview: 'Overview',
   team: 'Team',
+  tasks: 'Tasks',
+  milestones: 'Milestones',
 }
 
 function tabId(id: TabId): string {
@@ -32,11 +38,13 @@ function panelId(id: TabId): string {
  * Both panels stay mounted (the inactive one is hidden) so `aria-controls`
  * always resolves.
  */
-export function ProjectTabs({ overview, team }: ProjectTabsProps) {
+export function ProjectTabs({ overview, team, tasks, milestones }: ProjectTabsProps) {
   const [activeTab, setActiveTab] = useState<TabId>('overview')
   const tabRefs = useRef<Record<TabId, HTMLButtonElement | null>>({
     overview: null,
     team: null,
+    tasks: null,
+    milestones: null,
   })
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
@@ -115,6 +123,24 @@ export function ProjectTabs({ overview, team }: ProjectTabsProps) {
         hidden={activeTab !== 'team'}
       >
         {team}
+      </div>
+
+      <div
+        role="tabpanel"
+        id={panelId('tasks')}
+        aria-labelledby={tabId('tasks')}
+        hidden={activeTab !== 'tasks'}
+      >
+        {tasks}
+      </div>
+
+      <div
+        role="tabpanel"
+        id={panelId('milestones')}
+        aria-labelledby={tabId('milestones')}
+        hidden={activeTab !== 'milestones'}
+      >
+        {milestones}
       </div>
     </div>
   )

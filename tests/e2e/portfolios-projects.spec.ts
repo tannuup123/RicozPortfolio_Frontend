@@ -74,7 +74,9 @@ test.describe('Phase 7: Portfolios and projects', () => {
     await registerAdminAndLogin(page, request, 'pfcreate')
     await page.goto('/portfolios')
 
-    await expect(page.getByRole('heading', { name: 'Portfolios' })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: 'Portfolios', exact: true }),
+    ).toBeVisible()
     await expect(
       page.getByRole('heading', { name: 'No portfolios yet' }),
     ).toBeVisible()
